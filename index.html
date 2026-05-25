@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merkle Managed Services – Salesforce Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050A14;
+    --surface: #0C1526;
+    --surface2: #111D35;
+    --accent: #00C5FF;
+    --accent2: #6BFFD4;
+    --accent3: #7B61FF;
+    --text: #EEF2FF;
+    --muted: #8899BB;
+    --border: rgba(0,197,255,0.15);
+    --gold: #FFD166;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,197,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,197,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift { from{background-position:0 0} to{background-position:60px 60px} }
+
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+    animation: orbFloat 12s ease-in-out infinite alternate;
+  }
+  .orb1 { width:500px;height:500px; background:rgba(0,197,255,0.07); top:-100px;left:-100px; animation-delay:0s;}
+  .orb2 { width:400px;height:400px; background:rgba(107,255,212,0.06); bottom:-100px;right:0; animation-delay:-4s;}
+  .orb3 { width:300px;height:300px; background:rgba(123,97,255,0.07); top:50%;left:50%; transform:translate(-50%,-50%); animation-delay:-8s;}
+  @keyframes orbFloat {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(30px,20px) scale(1.1); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 1rem 3rem;
+    background: rgba(5,10,20,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+  nav ul { list-style:none; display:flex; gap:2rem; }
+  nav ul a {
+    color: var(--muted); text-decoration:none; font-size:0.9rem;
+    font-weight:500; letter-spacing:0.03em; text-transform:uppercase;
+    transition: color 0.2s; position:relative;
+  }
+  nav ul a::after {
+    content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px;
+    background: var(--accent); transform:scaleX(0); transition:transform 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+  nav ul a:hover::after { transform:scaleX(1); }
+  .nav-cta {
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#050A14 !important; -webkit-text-fill-color:#050A14 !important;
+    padding:0.5rem 1.2rem; border-radius:6px; font-weight:700 !important;
+  }
+  .nav-cta::after { display:none !important; }
+
+  /* ── SECTIONS ── */
+  section { position:relative; z-index:1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding: 6rem 2rem 4rem;
+  }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,197,255,0.08); border:1px solid var(--border);
+    border-radius:100px; padding:6px 16px; font-size:0.78rem;
+    color:var(--accent); letter-spacing:0.08em; text-transform:uppercase;
+    margin-bottom:2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge .dot { width:6px;height:6px;border-radius:50%;background:var(--accent); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    max-width: 620px; margin: 1.5rem auto 0;
+    color: var(--muted); font-size:1.1rem; font-weight:300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btns {
+    display:flex; gap:1rem; justify-content:center; margin-top:2.5rem; flex-wrap:wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color:#050A14; font-weight:700; padding:0.9rem 2rem;
+    border-radius:8px; border:none; cursor:pointer; font-size:0.95rem;
+    font-family:'DM Sans',sans-serif; text-decoration:none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(0,197,255,0.3); }
+  .btn-secondary {
+    background:transparent; color:var(--text); font-weight:500;
+    padding:0.9rem 2rem; border-radius:8px; border:1px solid var(--border);
+    cursor:pointer; font-size:0.95rem; font-family:'DM Sans',sans-serif;
+    text-decoration:none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+  .hero-stats {
+    display:flex; gap:3rem; justify-content:center; margin-top:4rem; flex-wrap:wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800;
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .stat-label { font-size:0.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION HEADERS ── */
+  .section-head { text-align:center; margin-bottom:3.5rem; }
+  .section-tag {
+    display:inline-block; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--accent); background:rgba(0,197,255,0.08); border:1px solid var(--border);
+    padding:4px 14px; border-radius:100px; margin-bottom:1rem;
+  }
+  .section-head h2 {
+    font-size:clamp(2rem,4vw,3rem); font-weight:800; letter-spacing:-0.03em; line-height:1.1;
+  }
+  .section-head p { color:var(--muted); max-width:550px; margin:1rem auto 0; }
+
+  /* ── SERVICES ── */
+  #services { padding:6rem 2rem; }
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+  .service-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:16px; padding:2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .service-card::before {
+    content:''; position:absolute; top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transform:scaleX(0); transform-origin:left;
+    transition:transform 0.3s;
+  }
+  .service-card:hover { transform:translateY(-6px); border-color:rgba(0,197,255,0.35); box-shadow:0 20px 60px rgba(0,197,255,0.1); }
+  .service-card:hover::before { transform:scaleX(1); }
+  .service-icon {
+    width:48px;height:48px; border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem; margin-bottom:1.2rem;
+  }
+  .icon-blue { background:rgba(0,197,255,0.12); }
+  .icon-green { background:rgba(107,255,212,0.12); }
+  .icon-purple { background:rgba(123,97,255,0.12); }
+  .icon-gold { background:rgba(255,209,102,0.12); }
+  .service-card h3 {
+    font-size:1.1rem; font-weight:700; margin-bottom:0.6rem;
+    color:var(--text);
+  }
+  .service-card p { color:var(--muted); font-size:0.9rem; line-height:1.6; }
+  .service-card ul { list-style:none; margin-top:1rem; }
+  .service-card ul li {
+    font-size:0.85rem; color:var(--muted); padding:4px 0;
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .service-card ul li::before { content:'→'; color:var(--accent); flex-shrink:0; font-size:0.8rem; margin-top:1px; }
+  .service-price {
+    margin-top:1.5rem; padding-top:1.2rem;
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .price-tag {
+    font-family:'Syne',sans-serif; font-size:1rem; font-weight:700;
+    color:var(--accent2);
+  }
+  .price-label { font-size:0.75rem; color:var(--muted); }
+  .badge-poa {
+    background:rgba(255,209,102,0.1); color:var(--gold);
+    border:1px solid rgba(255,209,102,0.3); border-radius:6px;
+    font-size:0.75rem; padding:3px 10px; font-weight:600;
+  }
+
+  /* ── EXPERTISE ── */
+  #expertise { padding:6rem 2rem; background:linear-gradient(180deg,var(--bg),var(--surface) 50%,var(--bg)); }
+  .expertise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; max-width:1100px; margin:0 auto; }
+  .expertise-pill {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:12px; padding:1.2rem 1.4rem;
+    display:flex; align-items:center; gap:1rem;
+    transition:border-color 0.3s, transform 0.3s;
+  }
+  .expertise-pill:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .exp-icon {
+    width:40px;height:40px;border-radius:10px;
+    background:rgba(0,197,255,0.1); display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem; flex-shrink:0;
+  }
+  .exp-name { font-size:0.9rem; font-weight:600; }
+  .exp-sub { font-size:0.75rem; color:var(--muted); margin-top:2px; }
+
+  /* ── TEAM ── */
+  #team { padding:6rem 2rem; }
+  .team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+  .team-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:16px; padding:2rem 1.5rem; text-align:center;
+    transition:transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .team-card::after {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%,rgba(0,197,255,0.06),transparent 60%);
+    opacity:0; transition:opacity 0.3s;
+  }
+  .team-card:hover { transform:translateY(-6px); border-color:rgba(0,197,255,0.35); box-shadow:0 20px 60px rgba(0,197,255,0.1); }
+  .team-card:hover::after { opacity:1; }
+  .avatar {
+    width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800;
+    border:2px solid var(--border); position:relative; z-index:1;
+  }
+  .av1 { background:linear-gradient(135deg,#0C2D4A,#0A4A6E); color:var(--accent); }
+  .av2 { background:linear-gradient(135deg,#0A3028,#0A4A3A); color:var(--accent2); }
+  .av3 { background:linear-gradient(135deg,#2A1A4A,#3A1D6E); color:var(--accent3); }
+  .av4 { background:linear-gradient(135deg,#4A2A00,#6E4A00); color:var(--gold); }
+  .av5 { background:linear-gradient(135deg,#0C1E4A,#0A2A6E); color:#A5C8FF; }
+  .av6 { background:linear-gradient(135deg,#3A0A1A,#6E0A2A); color:#FF8AAE; }
+  .team-name { font-size:1rem; font-weight:700; position:relative;z-index:1; }
+  .team-role { font-size:0.8rem; color:var(--accent); margin-top:4px; position:relative;z-index:1; }
+  .team-cert { font-size:0.75rem; color:var(--muted); margin-top:8px; position:relative;z-index:1; }
+  .team-tags { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin-top:10px; position:relative;z-index:1; }
+  .tag {
+    font-size:0.68rem; padding:2px 8px; border-radius:100px;
+    background:rgba(0,197,255,0.08); border:1px solid rgba(0,197,255,0.2);
+    color:var(--accent);
+  }
+
+  /* ── SUCCESS STORIES ── */
+  #stories { padding:6rem 2rem; background:linear-gradient(180deg,var(--bg),var(--surface) 50%,var(--bg)); }
+  .stories-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+  .story-card {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:16px; padding:2rem; position:relative; overflow:hidden;
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .story-card:hover { transform:translateY(-4px); box-shadow:0 16px 50px rgba(0,197,255,0.08); }
+  .story-logo {
+    font-family:'Syne',sans-serif; font-size:0.75rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--muted); margin-bottom:1.2rem;
+    display:flex; align-items:center; gap:8px;
+  }
+  .story-logo::before {
+    content:''; width:28px;height:28px;border-radius:8px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+  }
+  .story-metric {
+    font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800;
+    color:var(--accent); margin-bottom:0.5rem; line-height:1;
+  }
+  .story-metric span { font-size:1.2rem; vertical-align:super; }
+  .story-card h3 { font-size:1rem; font-weight:700; margin-bottom:0.6rem; }
+  .story-card p { font-size:0.87rem; color:var(--muted); line-height:1.6; }
+  .story-quote {
+    margin-top:1.2rem; padding:1rem; background:rgba(0,197,255,0.04);
+    border-left:2px solid var(--accent); border-radius:0 8px 8px 0;
+    font-size:0.85rem; color:var(--text); font-style:italic; line-height:1.6;
+  }
+  .story-attribution { font-size:0.75rem; color:var(--muted); margin-top:6px; font-style:normal; }
+  .story-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:1.2rem; }
+  .story-tag {
+    font-size:0.7rem; padding:3px 10px; border-radius:100px;
+    background:rgba(107,255,212,0.08); border:1px solid rgba(107,255,212,0.2);
+    color:var(--accent2);
+  }
+
+  /* ── PRICING ── */
+  #pricing { padding:6rem 2rem; }
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; max-width:1000px; margin:0 auto; }
+  .pricing-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:16px; padding:2.5rem 2rem; position:relative; overflow:hidden;
+    transition:transform 0.3s;
+  }
+  .pricing-card:hover { transform:translateY(-4px); }
+  .pricing-card.featured {
+    border-color:rgba(0,197,255,0.5);
+    background:linear-gradient(160deg,var(--surface),rgba(0,197,255,0.05));
+  }
+  .pricing-card.featured::before {
+    content:'Most Popular';
+    position:absolute;top:1rem;right:1rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#050A14;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:100px;
+  }
+  .pricing-tier { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:0.5rem; }
+  .pricing-card h3 { font-size:1.4rem; font-weight:800; margin-bottom:0.5rem; }
+  .pricing-desc { font-size:0.85rem; color:var(--muted); margin-bottom:2rem; }
+  .pricing-range {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:2rem;
+  }
+  .price-col { text-align:center; }
+  .price-size { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:4px; }
+  .price-val { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--text); }
+  .price-unit { font-size:0.65rem; color:var(--muted); }
+  .pricing-features { list-style:none; }
+  .pricing-features li { font-size:0.87rem; color:var(--muted); padding:6px 0; display:flex; gap:8px; border-bottom:1px solid var(--border); }
+  .pricing-features li:last-child { border-bottom:none; }
+  .pricing-features li::before { content:'✓'; color:var(--accent2); font-weight:700; }
+  .pricing-cta { display:block; text-align:center; margin-top:1.8rem; padding:0.8rem; border-radius:8px; border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight:600; font-size:0.9rem; transition:all 0.2s; }
+  .pricing-cta:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,197,255,0.06); }
+  .pricing-card.featured .pricing-cta { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#050A14; }
+  .pricing-card.featured .pricing-cta:hover { opacity:0.9; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { padding:6rem 2rem; background:linear-gradient(180deg,var(--bg),var(--surface) 50%,var(--bg)); }
+  .testimonials-row { display:flex; gap:1.5rem; max-width:1100px; margin:0 auto; flex-wrap:wrap; }
+  .testimonial-card {
+    flex:1; min-width:280px; background:var(--surface2); border:1px solid var(--border);
+    border-radius:16px; padding:2rem; position:relative;
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .testimonial-card:hover { transform:translateY(-4px); box-shadow:0 16px 50px rgba(0,197,255,0.06); }
+  .stars { color:var(--gold); font-size:1rem; margin-bottom:1rem; letter-spacing:2px; }
+  .testimonial-card blockquote { font-size:0.95rem; line-height:1.7; color:var(--text); font-style:italic; }
+  .testimonial-author { display:flex; align-items:center; gap:10px; margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid var(--border); }
+  .author-avatar {
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent3));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:0.85rem;color:#050A14;flex-shrink:0;
+  }
+  .author-name { font-weight:600; font-size:0.9rem; }
+  .author-role { font-size:0.78rem; color:var(--muted); }
+
+  /* ── CTA ── */
+  #contact { padding:6rem 2rem; }
+  .cta-box {
+    max-width:800px; margin:0 auto; text-align:center;
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:24px; padding:4rem 3rem; position:relative; overflow:hidden;
+  }
+  .cta-box::before {
+    content:''; position:absolute; top:0;left:0;right:0;bottom:0;
+    background:radial-gradient(ellipse at 50% -20%, rgba(0,197,255,0.1), transparent 60%);
+    pointer-events:none;
+  }
+  .cta-box h2 { font-size:clamp(2rem,4vw,2.8rem); font-weight:800; margin-bottom:1rem; position:relative;z-index:1; }
+  .cta-box p { color:var(--muted); margin-bottom:2rem; position:relative;z-index:1; }
+  .cta-form { display:flex; gap:1rem; max-width:480px; margin:0 auto; flex-wrap:wrap; position:relative;z-index:1; }
+  .cta-form input {
+    flex:1; min-width:200px; background:var(--surface2); border:1px solid var(--border);
+    border-radius:8px; padding:0.75rem 1rem; color:var(--text); font-size:0.9rem;
+    font-family:'DM Sans',sans-serif; outline:none; transition:border-color 0.2s;
+  }
+  .cta-form input:focus { border-color:var(--accent); }
+  .cta-emails { display:flex; gap:2rem; justify-content:center; margin-top:2rem; flex-wrap:wrap; position:relative;z-index:1; }
+  .cta-email { color:var(--accent2); font-size:0.9rem; text-decoration:none; }
+  .cta-email:hover { text-decoration:underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding:3rem 2rem; border-top:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    position:relative;z-index:1;
+  }
+  .footer-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  footer p { font-size:0.82rem; color:var(--muted); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity:0; transform:translateY(30px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── FLOATING PARTICLES ── */
+  .particles { position:fixed;inset:0;z-index:0;pointer-events:none; }
+  .particle {
+    position:absolute; width:2px;height:2px;border-radius:50%;
+    background:var(--accent); opacity:0;
+    animation: particleFloat linear infinite;
+  }
+  @keyframes particleFloat {
+    0% { opacity:0; transform:translateY(100vh) translateX(0); }
+    10% { opacity:0.6; }
+    90% { opacity:0.3; }
+    100% { opacity:0; transform:translateY(-10vh) translateX(30px); }
+  }
+
+  @media(max-width:768px){
+    nav ul { display:none; }
+    .hero h1 { font-size:2.5rem; }
+    .cta-box { padding:2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Merkle<span>.</span>MS</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#stories">Success Stories</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Salesforce Certified Partner</div>
+  <h1>Managed Services that<br><span class="grad">Accelerate Your Growth</span></h1>
+  <p class="hero-sub">Comprehensive Salesforce managed services — proactive, responsive, and strategic — designed to maximise your platform ROI and keep your business moving forward.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Start a Conversation</a>
+    <a href="#services" class="btn-secondary">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Salesforce Expertise</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Clients Supported</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Client Retention Rate</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Certified Specialists</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head reveal">
+    <div class="section-tag">Service Offerings</div>
+    <h2>Everything your Salesforce<br>ecosystem needs</h2>
+    <p>Our modular, end-to-end managed services are designed for every scale — from dozens to thousands of users.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon icon-blue">🛡️</div>
+      <h3>Pro-Active Monitoring</h3>
+      <p>Stay ahead of issues with round-the-clock monitoring and proactive platform health management.</p>
+      <ul>
+        <li>Real-time Salesforce Trust Monitor integration</li>
+        <li>Incident & maintenance outage management</li>
+        <li>Regular health checks & security audits</li>
+        <li>Salesforce Critical Update risk assessment</li>
+        <li>Major release impact analysis</li>
+        <li>Sandbox refresh management</li>
+      </ul>
+      <div class="service-price">
+        <div><div class="price-tag">$2K – $6K</div><div class="price-label">per month, ex GST</div></div>
+        <div class="badge-poa" style="background:rgba(0,197,255,0.08);color:var(--accent);border-color:rgba(0,197,255,0.3);">S / M / L</div>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon icon-green">⚡</div>
+      <h3>Responsive Support</h3>
+      <p>Fast, expert support for everything from user admin to complex enhancements and data migrations.</p>
+      <ul>
+        <li>System & user administration</li>
+        <li>Release management & deployment</li>
+        <li>Issue resolution & technical troubleshooting</li>
+        <li>Enhancement implementation end-to-end</li>
+        <li>Technical & functional documentation</li>
+        <li>Data migration & ETL operations</li>
+      </ul>
+      <div class="service-price">
+        <div><div class="price-tag">$3K – $10K</div><div class="price-label">per month, ex GST</div></div>
+        <div class="badge-poa" style="background:rgba(107,255,212,0.08);color:var(--accent2);border-color:rgba(107,255,212,0.3);">S / M / L</div>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon icon-purple">🚀</div>
+      <h3>Strategic Advisory</h3>
+      <p>Transform your business operations with expert consulting, roadmaps, and digital transformation.</p>
+      <ul>
+        <li>Expert Salesforce consulting & advisory</li>
+        <li>Major release leverage & innovation</li>
+        <li>Roadmap planning & delivery</li>
+        <li>Project delivery on Salesforce & integrations</li>
+        <li>Digital process transformation</li>
+        <li>Business process optimisation</li>
+      </ul>
+      <div class="service-price">
+        <div><div class="price-tag">Custom</div><div class="price-label">tailored to your needs</div></div>
+        <div class="badge-poa">Price on Application</div>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon icon-gold">☁️</div>
+      <h3>Multi-Cloud Expertise</h3>
+      <p>Deep specialisation across the full Salesforce ecosystem — from Sales Cloud to Health Cloud.</p>
+      <ul>
+        <li>Sales Cloud & Service Cloud</li>
+        <li>Financial Services Cloud (FSC)</li>
+        <li>Health Cloud implementation</li>
+        <li>Marketing Cloud & Pardot</li>
+        <li>Experience Cloud portals</li>
+        <li>MuleSoft integrations</li>
+      </ul>
+      <div class="service-price">
+        <div><div class="price-tag">Included</div><div class="price-label">with all service tiers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL EXPERTISE -->
+<section id="expertise">
+  <div class="section-head reveal">
+    <div class="section-tag">Technical Expertise</div>
+    <h2>Cutting-edge skills across<br>the full stack</h2>
+    <p>Our team brings deep technical capability in every layer of the Salesforce platform.</p>
+  </div>
+  <div class="expertise-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="expertise-pill reveal"><div class="exp-icon">⚡</div><div><div class="exp-name">Apex Development</div><div class="exp-sub">Triggers, Batch, Queueable</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🧩</div><div><div class="exp-name">LWC Components</div><div class="exp-sub">Custom UI & App Builder</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🏦</div><div><div class="exp-name">Financial Services Cloud</div><div class="exp-sub">FSC Architecture & Config</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🏥</div><div><div class="exp-name">Health Cloud</div><div class="exp-sub">Patient Management & Care Plans</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🔗</div><div><div class="exp-name">API & Integrations</div><div class="exp-sub">REST, SOAP, MuleSoft</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🔄</div><div><div class="exp-name">Flow & Automation</div><div class="exp-sub">Process Builder, Flow Builder</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">📊</div><div><div class="exp-name">Analytics & Reports</div><div class="exp-sub">Einstein Analytics, CRM Analytics</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🛡️</div><div><div class="exp-name">Security & Compliance</div><div class="exp-sub">Profiles, Permissions, Audits</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🚀</div><div><div class="exp-name">DevOps & CI/CD</div><div class="exp-sub">SFDX, Copado, Gearset</div></div></div>
+    <div class="expertise-pill reveal"><div class="exp-icon">🤖</div><div><div class="exp-name">Einstein AI</div><div class="exp-sub">GPT, Copilot, Predictions</div></div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-head reveal">
+    <div class="section-tag">Our Team</div>
+    <h2>Certified experts. Real results.</h2>
+    <p>Meet the specialists who will become an extension of your team — deeply experienced, Salesforce-certified, and committed to your success.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="avatar av1">BM</div>
+      <div class="team-name">Binu Moothedan</div>
+      <div class="team-role">Head Of Managed Services</div>
+      <div class="team-cert">Salesforce Certified Technical Architect</div>
+      <div class="team-tags">
+        <span class="tag">FSC</span><span class="tag">Architecture</span><span class="tag">MuleSoft</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="avatar av2">MB</div>
+      <div class="team-name">Mark Barcham</div>
+      <div class="team-role">Solution Lead</div>
+      <div class="team-cert">Salesforce Solution Architect</div>
+      <div class="team-tags">
+        <span class="tag">Health Cloud</span><span class="tag">Care Plans</span><span class="tag">OmniStudio</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="avatar av3">MR</div>
+      <div class="team-name">Mark Rasovo</div>
+      <div class="team-role">Senior Technical Consultant</div>
+      <div class="team-cert">Salesforce Solution Architect</div>
+      <div class="team-tags">
+        <span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Integrations</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="avatar av4">GT</div>
+      <div class="team-name">Guan Tay</div>
+      <div class="team-role">Delivery Manager</div>
+      <div class="team-cert">Salesforce Solution Architect</div>
+      <div class="team-tags">
+        <span class="tag">FSC</span><span class="tag">Wealth Mgmt</span><span class="tag">Banking</span>
+      </div>
+    </div>
+        <div class="team-card reveal">
+      <div class="avatar av4">SB</div>
+      <div class="team-name">Steve Buckley</div>
+      <div class="team-role">Delivery Manager</div>
+      <div class="team-cert">Salesforce Solution Architect</div>
+      <div class="team-tags">
+        <span class="tag">FSC</span><span class="tag">Wealth Mgmt</span><span class="tag">Banking</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="avatar av5">AR</div>
+      <div class="team-name">Ajaysing Rajput</div>
+      <div class="team-role">Technical Lead</div>
+      <div class="team-cert">Salesforce Solution Architect</div>
+      <div class="team-tags">
+        <span class="tag">SFDX</span><span class="tag">Copado</span><span class="tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="avatar av6">SK</div>
+      <div class="team-name">Sunita Kanade</div>
+      <div class="team-role">NTT Manager</div>
+      <div class="team-cert">Salesforce Solution Architect</div>
+      <div class="team-tags">
+        <span class="tag">Einstein</span><span class="tag">Tableau</span><span class="tag">AI/ML</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section id="stories">
+  <div class="section-head reveal">
+    <div class="section-tag">Success Stories</div>
+    <h2>Transformations that speak<br>for themselves</h2>
+    <p>From financial institutions to healthcare providers — see how Merkle MS drives measurable outcomes.</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story-card reveal">
+      <div class="story-logo">Regional Banking Group</div>
+      <div class="story-metric"><span>↑</span>42%</div>
+      <h3>Advisor Productivity Surge via FSC Optimisation</h3>
+      <p>Redesigned the Financial Services Cloud data model and relationship hierarchy for a 500-seat implementation, cutting manual data entry and enabling real-time client 360 views.</p>
+      <div class="story-quote">
+        "The Merkle team understood our regulatory constraints and delivered a solution that exceeded expectations on time and on budget."
+        <div class="story-attribution">— Head of Digital Transformation, Regional Bank</div>
+      </div>
+      <div class="story-tags"><span class="story-tag">FSC</span><span class="story-tag">Apex</span><span class="story-tag">Data Migration</span></div>
+    </div>
+    <div class="story-card reveal">
+      <div class="story-logo">National Healthcare Network</div>
+      <div class="story-metric"><span>↓</span>60%</div>
+      <h3>Patient Onboarding Time Cut in Half</h3>
+      <p>Built custom LWC components and automated referral workflows in Health Cloud, replacing paper-based processes across 12 clinics with a seamless digital experience.</p>
+      <div class="story-quote">
+        "Our staff can now focus on care, not admin. The transformation was remarkable and the team was a joy to work with."
+        <div class="story-attribution">— CIO, National Healthcare Network</div>
+      </div>
+      <div class="story-tags"><span class="story-tag">Health Cloud</span><span class="story-tag">LWC</span><span class="story-tag">OmniStudio</span></div>
+    </div>
+    <div class="story-card reveal">
+      <div class="story-logo">Global Insurance Provider</div>
+      <div class="story-metric"><span>↑</span>3.8x</div>
+      <h3>ROI Delivered via Strategic Advisory</h3>
+      <p>A 24-month strategic roadmap execution covering Sales Cloud, Service Cloud, and a custom MuleSoft integration layer, enabling real-time policy data across 8 legacy systems.</p>
+      <div class="story-quote">
+        "Your team has been amazing – at least four critical issues resolved before we even knew they existed. Awesome work."
+        <div class="story-attribution">— Operations Director, Insurance Group</div>
+      </div>
+      <div class="story-tags"><span class="story-tag">Multi-Cloud</span><span class="story-tag">MuleSoft</span><span class="story-tag">Roadmap</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-head reveal">
+    <div class="section-tag">Transparent Pricing</div>
+    <h2>Simple, modular packages</h2>
+    <p>Choose a tier that fits your organisation today. Scale up as you grow — no lock-in, no surprises.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="pricing-tier">Tier 1</div>
+      <h3>Pro-Active</h3>
+      <p class="pricing-desc">Platform monitoring, health checks and proactive risk management.</p>
+      <div class="pricing-range">
+        <div class="price-col"><div class="price-size">Small</div><div class="price-val">$2,000</div><div class="price-unit">/mo</div></div>
+        <div class="price-col"><div class="price-size">Medium</div><div class="price-val">$4,000</div><div class="price-unit">/mo</div></div>
+        <div class="price-col"><div class="price-size">Large</div><div class="price-val">$6,000</div><div class="price-unit">/mo</div></div>
+      </div>
+      <ul class="pricing-features">
+        <li>Trust Monitor integration</li>
+        <li>Incident & outage management</li>
+        <li>Security audits</li>
+        <li>Sandbox refreshes</li>
+        <li>Release risk assessment</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">Get Started</a>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="pricing-tier">Tier 2</div>
+      <h3>Responsive</h3>
+      <p class="pricing-desc">Full support for admin, releases, enhancements and data migration.</p>
+      <div class="pricing-range">
+        <div class="price-col"><div class="price-size">Small</div><div class="price-val">$3,000</div><div class="price-unit">/mo</div></div>
+        <div class="price-col"><div class="price-size">Medium</div><div class="price-val">$6,000</div><div class="price-unit">/mo</div></div>
+        <div class="price-col"><div class="price-size">Large</div><div class="price-val">$10,000</div><div class="price-unit">/mo</div></div>
+      </div>
+      <ul class="pricing-features">
+        <li>System & user administration</li>
+        <li>Release management</li>
+        <li>Issue resolution & code analysis</li>
+        <li>Enhancement implementation</li>
+        <li>Technical documentation</li>
+        <li>Data migration & ETL</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">Get Started</a>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-tier">Tier 3</div>
+      <h3>Strategic</h3>
+      <p class="pricing-desc">Expert consulting, roadmap planning and full project delivery.</p>
+      <div style="margin-bottom:2rem;padding:1.5rem;background:rgba(255,209,102,0.05);border:1px solid rgba(255,209,102,0.2);border-radius:10px;text-align:center;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--gold);">Price on Application</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Tailored to your objectives</div>
+      </div>
+      <ul class="pricing-features">
+        <li>Executive-level consulting</li>
+        <li>Platform roadmap planning</li>
+        <li>Major release leverage</li>
+        <li>Project delivery management</li>
+        <li>Digital transformation</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">Request a Quote</a>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:0.82rem;margin-top:2rem;">All packages are modular — mix and match to build the perfect solution for your organisation. Prices ex GST.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-head reveal">
+    <div class="section-tag">What Clients Say</div>
+    <h2>Trusted by industry leaders</h2>
+  </div>
+  <div class="testimonials-row">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Your team has been amazing – once I finally got all my emails through, I saw that at least four of my cases have been sorted! Please thank your team – it is awesome work."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">KW</div>
+        <div><div class="author-name">Karen Webb</div><div class="author-role">Operations Manager, Insurance Group</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"We went from dreading every Salesforce release to being excited about them. The proactive support means we're always ahead of potential issues rather than reacting to them."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">TL</div>
+        <div><div class="author-name">Tom Liu</div><div class="author-role">Head of Technology, Financial Services</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The LWC components they built transformed our patient intake process. What took 45 minutes now takes 8. Our nurses are genuinely happy — which says everything."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">PR</div>
+        <div><div class="author-name">Patricia Ross</div><div class="author-role">Digital Health Director, Healthcare Network</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="cta-box reveal">
+    <div class="section-tag" style="margin-bottom:1.2rem;">Let's Talk</div>
+    <h2>Ready to maximise your<br>Salesforce investment?</h2>
+    <p>Book a free 30-minute discovery call. No commitment, just clarity on how we can help your business thrive.</p>
+    <div class="cta-form">
+      <input type="email" placeholder="Your work email address">
+      <a href="mailto:hello@merkle.com" class="btn-primary" style="white-space:nowrap;">Book a Call</a>
+    </div>
+    <div class="cta-emails">
+      <a class="cta-email" href="mailto:hello@merkle.co.nz">hello@merkle.co.nz</a>
+      <a class="cta-email" href="mailto:hello@merkle.com.au">hello@merkle.com.au</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Merkle Managed Services</div>
+  <p>Helping you get the most out of your Salesforce investment.</p>
+  <p style="color:var(--muted);font-size:0.78rem;">© 2024 Merkle MS. All rights reserved.</p>
+</footer>
+
+<script>
+  // Floating particles
+  const particles = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${Math.random()*3+1}px;
+      height:${Math.random()*3+1}px;
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:${Math.random()*15}s;
+      opacity:0;
+    `;
+    if (Math.random() > 0.6) p.style.background = 'var(--accent2)';
+    if (Math.random() > 0.8) p.style.background = 'var(--accent3)';
+    particles.appendChild(p);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding = window.scrollY > 80 ? '0.6rem 3rem' : '1rem 3rem';
+  });
+
+  // Counter animation for stats
+  function animateCounter(el, target, suffix='') {
+    let start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const isFloat = target < 10;
+      const current = isFloat ? (eased * target).toFixed(1) : Math.floor(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = document.querySelectorAll('.stat-num');
+        const targets = [10, 200, 98, 15];
+        const suffixes = ['+', '+', '%', '+'];
+        nums.forEach((el, i) => animateCounter(el, targets[i], suffixes[i]));
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsEl = document.querySelector('.hero-stats');
+  if (statsEl) statsObserver.observe(statsEl);
+</script>
+</body>
+</html>
